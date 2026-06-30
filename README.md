@@ -1,71 +1,47 @@
-#  Multimodal Mental Healthcare Chatbot
+#  Speech Recording System (SPR)
 
-An AI-powered Mental Healthcare Chatbot built using **FLAN-T5-Base** to generate empathetic and context-aware responses. The project focuses on providing conversational mental health support through Natural Language Processing (NLP) and is designed for future expansion into a multimodal AI assistant supporting text, images, voice, and video.
+A lightweight Python-based speech recording application that captures audio from the system microphone and saves it as a high-quality WAV file. This module is designed as the speech input component for AI and machine learning applications, including voice assistants, speech recognition systems, and conversational AI projects.
+
+---
+
+##  Overview
+
+The Speech Recording System (SPR) records audio from the user's microphone using the `sounddevice` library and stores the recording in WAV format using `scipy`. It automatically creates the required output directory and provides a simple interface for capturing audio samples that can be used for speech-to-text, voice analysis, or chatbot applications.
 
 ---
 
 ##  Features
 
-*  Fine-tuned **FLAN-T5-Base** model
-*  Context-aware mental health conversations
-*  Cleaned and preprocessed custom dataset
-*  End-to-end NLP training pipeline
-*  Model saved using Hugging Face (`model.safetensors`)
-*  Ready for deployment with Streamlit or FastAPI
-*  Designed for future multimodal support
+*  Real-time microphone audio recording
+*  Saves recordings in standard WAV format
+*  Automatically creates the output directory
+*  Configurable recording duration and sample rate
+*  Simple and lightweight Python implementation
+*  Ready for integration with AI speech recognition models such as Whisper
 
 ---
 
-##  Tech Stack
+##  Technologies Used
 
-* Python
-* PyTorch
-* Hugging Face Transformers
-* FLAN-T5-Base
-* Pandas
+* Python 3.x
+* SoundDevice
+* SciPy
 * NumPy
-* Scikit-learn
-* SentencePiece
 
 ---
 
 ##  Project Structure
 
 ```text
-Mental-Healthcare-Chatbot/
+Speech-Recording-System/
 │
-├── dataset/
-│   └── mental_health_chatbot_dataset.csv
+├── audio/
+│   └── sample.wav
 │
-├── mental_health_model/
-│   ├── config.json
-│   ├── generation_config.json
-│   ├── model.safetensors
-│   ├── tokenizer.json
-│   ├── tokenizer_config.json
-│   ├── special_tokens_map.json
-│   └── spiece.model
-│
-├── train.py
-├── inference.py
+├── SPR.py
 ├── requirements.txt
-├── README.md
-└── app.py
+└── README.md
 ```
-
----
-
-##  Dataset
-
-The dataset was prepared by:
-
-* Removing missing values
-* Removing duplicate records
-* Removing empty inputs and outputs
-* Standardizing the dataset into **input-output** pairs
-* Preparing the data for transformer fine-tuning
-
-Final dataset contains over **11,000** cleaned conversational examples.
 
 ---
 
@@ -74,83 +50,80 @@ Final dataset contains over **11,000** cleaned conversational examples.
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/mental-healthcare-chatbot.git
-cd mental-healthcare-chatbot
+git clone https://github.com/your-username/Speech-Recording-System.git
+cd Speech-Recording-System
 ```
 
-Install dependencies:
+Install the required dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install sounddevice scipy numpy
 ```
 
 ---
 
-##  Training
+##  Usage
 
-Run:
+Run the application:
 
 ```bash
-python train.py
+python SPR.py
 ```
 
-The trained model will be saved in:
+The program will:
+
+1. Create the `audio` folder if it does not exist.
+2. Record audio from the default microphone.
+3. Save the recording as:
 
 ```text
-mental_health_model/
+audio/sample.wav
 ```
 
 ---
 
-##  Inference
+##  Configuration
 
-```python
-from transformers import T5Tokenizer, T5ForConditionalGeneration
+You can customize the recording settings by modifying the following parameters in `SPR.py`:
 
-tokenizer = T5Tokenizer.from_pretrained("./mental_health_model")
-model = T5ForConditionalGeneration.from_pretrained("./mental_health_model")
+| Parameter | Description                             |
+| --------- | --------------------------------------- |
+| `fs`      | Audio sampling rate (default: 44100 Hz) |
+| `seconds` | Recording duration in seconds           |
 
-text = "I feel lonely and hopeless."
+---
 
-inputs = tokenizer(text, return_tensors="pt", truncation=True)
+##  Applications
 
-outputs = model.generate(**inputs, max_length=100)
-
-print(tokenizer.decode(outputs[0], skip_special_tokens=True))
-```
+* Speech Recognition
+* Speech-to-Text Systems
+* Voice Assistants
+* AI Chatbots
+* Voice Dataset Collection
+* Audio Processing
+* Machine Learning Projects
 
 ---
 
 ##  Future Enhancements
 
-*  Image understanding using Qwen2.5-VL
-*  Voice support using Whisper
-*  Video understanding using LLaVA-OneVision
-*  Conversation memory
-*  Retrieval-Augmented Generation (RAG)
-*  Streamlit/FastAPI web application
-*  Enhanced safety and crisis-response mechanisms
-
----
-
-##  Model
-
-* Base Model: **google/flan-t5-base**
-* Framework: Hugging Face Transformers
-* Task: Mental Health Response Generation
-
----
-
-##  Disclaimer
-
-This project is intended for **educational and research purposes only**. It is **not a replacement for professional mental health care**. Users experiencing severe emotional distress or a mental health crisis should seek support from qualified mental health professionals or local emergency services.
+* Voice Activity Detection (VAD)
+* Noise Reduction
+* Multi-format Audio Export
+* Real-time Audio Visualization
+* Integration with Whisper Speech-to-Text
+* Live Voice Chatbot Support
 
 ---
 
 ##  Author
 
-datchana moorthi B
+*B datchana moorthi**
 
-AI & Machine Learning Enthusiast
+Artificial Intelligence & Machine Learning Enthusiast
 
-Final Year Project | Multimodal Mental Healthcare Chatbot
+---
+
+##  License
+
+This project is intended for educational and research purposes. Feel free to use and modify it for learning and academic projects.
