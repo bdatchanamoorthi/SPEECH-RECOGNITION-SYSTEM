@@ -47,12 +47,8 @@ Speech-Recording-System/
 
 ##  Installation
 
-Clone the repository:
 
-```bash
-git clone https://github.com/your-username/Speech-Recording-System.git
-cd Speech-Recording-System
-```
+
 
 Install the required dependencies:
 
